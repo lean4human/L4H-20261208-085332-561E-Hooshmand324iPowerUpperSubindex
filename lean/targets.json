@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-085332-561E-Hooshmand324iPowerUpperSubindex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, let $A(k)=\\{m^k:m\\in\\mathbb{Z}_{\\ge 0}\\}$. Determine the upper subindex $|\\mathbb{Z}:A(k)|^+$ for every $k\\ge 1$. The formal target is the following calculation.\n\n$$\n|\\mathbb{Z}:A(k)|^+ =\n\\begin{cases}\n1 & k=1,\\\\\n2 & k=2,\\\\\n\\aleph_0 & k\\ge 3.\n\\end{cases}\n$$",
+          "title": "Hooshmand’s Problem 3.24(i) on the upper subindex of nonnegative-base kth powers",
+          "value": "The upper subindex measures how many disjoint translates of the power set can occur in a maximal family. The calculation identifies the exponents where this cardinal changes."
+        },
+        "zh": {
+          "statement": "任取正整数 $k$，令 $A(k)=\\{m^k:m\\in\\mathbb{Z}_{\\ge 0}\\}$。求每个 $k\\ge 1$ 对应的上子指数 $|\\mathbb{Z}:A(k)|^+$。形式化目标是下面的计算。\n\n$$\n|\\mathbb{Z}:A(k)|^+ =\n\\begin{cases}\n1 & k=1,\\\\\n2 & k=2,\\\\\n\\aleph_0 & k\\ge 3.\n\\end{cases}\n$$",
+          "title": "Hooshmand 问题 3.24(i) 中非负整数的 k 次幂集的上子指数",
+          "value": "上子指数衡量幂集在极大互不相交平移族中可容纳的平移个数。本题求出这一基数随指数的变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "arXiv:2604.08724v1, Section 3.1, p. 23, Problem 3.24(i), clause on the upper subindex of A(k).",
+        "path": "README.md",
+        "prior_credit": "Hooshmand posed the general calculation in Problem 3.24(i). Lemma 3.23(b), using Lemma 3.21 for squares, already gives the common index 1 for A(1) and 2 for A(2).",
+        "revision": "d1d053eedb2750ccdb7b9c4d139cee203280e1a9",
+        "sha256": "8f70f0f762726244d52f4dc180fac088cbae35c02e45bb9de34ebb17143f1682"
+      },
+      "state": "preparing",
+      "target_digest": "04a99ad0e456f17492eb81694d1474da787b2e8a0aaa63f6d4910e64db0c0d76"
+    }
+  }
 }
