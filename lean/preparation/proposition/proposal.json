@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $k$, let $A(k)=\\{m^k:m\\in\\mathbb{Z}_{\\ge 0}\\}$.",
+      "id": "power-set",
+      "lean_fragment": "Set.range fun m : ℕ => (m : ℤ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the map $(a,b)\\mapsto a+b$ on $A\\times B$ is injective.",
+      "id": "direct-sum",
+      "lean_fragment": "Function.Injective (fun p : A × B => (p.1 : G) + (p.2 : G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a right subfactor $B$ relative to $A$ is an inclusion-maximal subset",
+      "id": "maximal-subfactor",
+      "lean_fragment": "∀ ⦃C : Set G⦄, B ⊆ C → hooshmandDirectAdd A C → C ⊆ B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The upper subindex is the supremum of the cardinals $|B|$ over such subfactors.",
+      "id": "upper-cardinal",
+      "lean_fragment": "sSup {c | ∃ B : Set ℤ, hooshmandRightSubfactor A B ∧ c = Cardinal.mk B}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the upper subindex $|\\mathbb{Z}:A(k)|^+$ for every $k\\ge 1$.",
+      "id": "exact-calculation",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →\n    hooshmandUpperSubindex (hooshmandPowerSet k) =\n      if k = 1 then 1 else if k = 2 then 2 else Cardinal.aleph0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1d053eedb2750ccdb7b9c4d139cee203280e1a9",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives an exact cardinal-valued formula for every positive exponent in the additive integers. For exponents at least three the supplied solution shows that finite families of translates of the difference set cannot cover the integers.",
+      "credit": "Mohammad Hadi Hooshmand posed the upper-subindex calculation in Problem 3.24(i) of arXiv:2604.08724v1, p. 23. Lemma 3.23(b), using Lemma 3.21, already gives the common indices 1 and 2 for k=1 and k=2.",
+      "motivation": "Determine how the largest cardinality of a maximal direct family of translates of a nonnegative-base power set depends on the exponent.",
+      "statement": "For a positive integer $k$, let $A(k)=\\{m^k:m\\in\\mathbb{Z}_{\\ge 0}\\}$. Determine the upper subindex $|\\mathbb{Z}:A(k)|^+$ for every $k\\ge 1$. The formal target is the following calculation.\n\n$$\n|\\mathbb{Z}:A(k)|^+ =\n\\begin{cases}\n1 & k=1,\\\\\n2 & k=2,\\\\\n\\aleph_0 & k\\ge 3.\n\\end{cases}\n$$",
+      "title": "Hooshmand’s Problem 3.24(i) on the upper subindex of nonnegative-base kth powers"
+    },
+    "zh": {
+      "contribution": "Lean 命题给出所有正整数指数的上子指数精确公式。所附解答利用幂差计数排除 k≥3 时有限个差集平移覆盖整数群的可能性。",
+      "credit": "Mohammad Hadi Hooshmand 在 arXiv:2604.08724v1 第 23 页问题 3.24(i) 提出上子指数计算。引理 3.23(b) 及其引用的引理 3.21 已给出 k=1 和 k=2 的共同指数 1 和 2。",
+      "motivation": "求非负整数的固定次幂集在整数加法群中的上子指数如何随次幂指数变化。",
+      "statement": "任取正整数 $k$，令 $A(k)=\\{m^k:m\\in\\mathbb{Z}_{\\ge 0}\\}$。求每个 $k\\ge 1$ 对应的上子指数 $|\\mathbb{Z}:A(k)|^+$。形式化目标是下面的计算。\n\n$$\n|\\mathbb{Z}:A(k)|^+ =\n\\begin{cases}\n1 & k=1,\\\\\n2 & k=2,\\\\\n\\aleph_0 & k\\ge 3.\n\\end{cases}\n$$",
+      "title": "Hooshmand 问题 3.24(i) 中非负整数的 k 次幂集的上子指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-085332-561E-Hooshmand324iPowerUpperSubindex",
+  "review_scope": {
+    "boundary_cases": "Zero base included. k=1 and k=2 explicitly covered, all k≥3 covered, k=0 excluded.",
+    "correspondence": {
+      "conclusion": "The upper subindex is 1 for k=1, 2 for k=2, and ℵ₀ for every k≥3.",
+      "correspondence": "The Lean range models the exact power set, pair-subtype sum injectivity models directness, and the extension implication models inclusion maximality. Cardinal.mk and sSup implement the cardinal supremum. Commutativity identifies the left and right subfactor families.",
+      "definitions": "Section 1 defines directness and the inclusion-maximal right subfactor. Section 1.2 defines the upper index as the supremum of the subfactor cardinalities. Lemma 3.23 defines A(k).",
+      "hypotheses": "Additive ℤ, all positive exponents, all nonnegative integer bases.",
+      "reviewer": "site-review-6bKoeUAOUvxULDKn7yckwMt7KJjX1EsF4LOix8qKD1c",
+      "scope": "This is the numerical upper-subindex clause. The lower-subindex, index-stability and infinite-difference-length clauses of Problem 3.24(i), and the fixed-base sequence A[k] in (ii) and (iii), have separate targets.",
+      "source_statement": "arXiv:2604.08724v1, Section 3.1, printed and PDF p. 23, Problem 3.24(i), the upper-subindex clause for A(k)."
+    },
+    "dependencies": "Hooshmand, Section 1 equation (1), Section 1.2 and Lemmas 1.15, 3.21, 3.23. Lean imports Mathlib.SetTheory.Cardinal.Order and Mathlib.Data.Int.Basic.",
+    "domains": "Positive natural exponents, nonnegative integer bases, sets of integers and cardinal numbers.",
+    "nonvacuity": "Every A(k) contains 0 and 1. Direct singleton families extend to maximal subfactors, whose cardinalities are bounded by ℵ₀.",
+    "preparer": "site-publication-d1d053eedb2750ccdb7b9c4d139cee203280e1a9",
+    "reviewer": "site-review-6bKoeUAOUvxULDKn7yckwMt7KJjX1EsF4LOix8qKD1c",
+    "source_sha256": "8f70f0f762726244d52f4dc180fac088cbae35c02e45bb9de34ebb17143f1682",
+    "target_digest": "04a99ad0e456f17492eb81694d1474da787b2e8a0aaa63f6d4910e64db0c0d76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "arXiv:2604.08724v1, Section 3.1, p. 23, Problem 3.24(i), clause on the upper subindex of A(k).",
+    "path": "README.md",
+    "prior_credit": "Hooshmand posed the general calculation in Problem 3.24(i). Lemma 3.23(b), using Lemma 3.21 for squares, already gives the common index 1 for A(1) and 2 for A(2).",
+    "revision": "d1d053eedb2750ccdb7b9c4d139cee203280e1a9",
+    "sha256": "8f70f0f762726244d52f4dc180fac088cbae35c02e45bb9de34ebb17143f1682"
+  },
+  "source_digest": "8f70f0f762726244d52f4dc180fac088cbae35c02e45bb9de34ebb17143f1682",
+  "sources": {
+    "README.md": {
+      "sha256": "8f70f0f762726244d52f4dc180fac088cbae35c02e45bb9de34ebb17143f1682"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.SetTheory.Cardinal.Order\nimport Mathlib.Data.Int.Basic\n\n/-- The set of nonnegative integer bases raised to the fixed power `k`. -/\ndef hooshmandPowerSet (k : ℕ) : Set ℤ :=\n  Set.range fun m : ℕ => (m : ℤ) ^ k\n\n/-- The ordered sum map on `A × B` has unique representations. -/\ndef hooshmandDirectAdd {G : Type} [Add G] (A B : Set G) : Prop :=\n  Function.Injective (fun p : A × B => (p.1 : G) + (p.2 : G))\n\n/-- A right subfactor is an inclusion-maximal set of right summands. -/\ndef hooshmandRightSubfactor {G : Type} [Add G] (A B : Set G) : Prop :=\n  hooshmandDirectAdd A B ∧\n    ∀ ⦃C : Set G⦄, B ⊆ C → hooshmandDirectAdd A C → C ⊆ B\n\n/-- The upper subindex is the supremum of the cardinalities of right subfactors. -/\nnoncomputable def hooshmandUpperSubindex (A : Set ℤ) : Cardinal :=\n  sSup {c | ∃ B : Set ℤ, hooshmandRightSubfactor A B ∧ c = Cardinal.mk B}\n\n/-- The proposed calculation for the upper-subindex clause of Problem 3.24(i). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    hooshmandUpperSubindex (hooshmandPowerSet k) =\n      if k = 1 then 1 else if k = 2 then 2 else Cardinal.aleph0\n",
+    "state": "preparing",
+    "target_digest": "04a99ad0e456f17492eb81694d1474da787b2e8a0aaa63f6d4910e64db0c0d76"
+  },
+  "target_id": "proposition"
+}
