@@ -24,6 +24,30 @@
           "value": "上子指数衡量幂集在极大互不相交平移族中可容纳的平移个数。本题求出这一基数随指数的变化。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero base included. k=1 and k=2 explicitly covered, all k≥3 covered, k=0 excluded.",
+        "correspondence": {
+          "conclusion": "The upper subindex is 1 for k=1, 2 for k=2, and ℵ₀ for every k≥3.",
+          "correspondence": "The Lean range models the exact power set, pair-subtype sum injectivity models directness, and the extension implication models inclusion maximality. Cardinal.mk and sSup implement the cardinal supremum. Commutativity identifies the left and right subfactor families.",
+          "definitions": "Section 1 defines directness and the inclusion-maximal right subfactor. Section 1.2 defines the upper index as the supremum of the subfactor cardinalities. Lemma 3.23 defines A(k).",
+          "hypotheses": "Additive ℤ, all positive exponents, all nonnegative integer bases.",
+          "reviewer": "site-review-6bKoeUAOUvxULDKn7yckwMt7KJjX1EsF4LOix8qKD1c",
+          "scope": "This is the numerical upper-subindex clause. The lower-subindex, index-stability and infinite-difference-length clauses of Problem 3.24(i), and the fixed-base sequence A[k] in (ii) and (iii), have separate targets.",
+          "source_statement": "arXiv:2604.08724v1, Section 3.1, printed and PDF p. 23, Problem 3.24(i), the upper-subindex clause for A(k)."
+        },
+        "dependencies": "Hooshmand, Section 1 equation (1), Section 1.2 and Lemmas 1.15, 3.21, 3.23. Lean imports Mathlib.SetTheory.Cardinal.Order and Mathlib.Data.Int.Basic.",
+        "domains": "Positive natural exponents, nonnegative integer bases, sets of integers and cardinal numbers.",
+        "evidence": {
+          "audit_sha256": "0bc155e6eb92eef03b10accb2c774cf2ed468dc359300deea6b77eb50dc787a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f2e379c6ad91bd38b30a64ca370f85c34c8ff44f8cf9479cd1dbe1f54f6ad4ab"
+        },
+        "nonvacuity": "Every A(k) contains 0 and 1. Direct singleton families extend to maximal subfactors, whose cardinalities are bounded by ℵ₀.",
+        "preparer": "site-publication-d1d053eedb2750ccdb7b9c4d139cee203280e1a9",
+        "reviewer": "site-review-6bKoeUAOUvxULDKn7yckwMt7KJjX1EsF4LOix8qKD1c",
+        "source_sha256": "8f70f0f762726244d52f4dc180fac088cbae35c02e45bb9de34ebb17143f1682",
+        "target_digest": "04a99ad0e456f17492eb81694d1474da787b2e8a0aaa63f6d4910e64db0c0d76"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "d1d053eedb2750ccdb7b9c4d139cee203280e1a9",
         "sha256": "8f70f0f762726244d52f4dc180fac088cbae35c02e45bb9de34ebb17143f1682"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "04a99ad0e456f17492eb81694d1474da787b2e8a0aaa63f6d4910e64db0c0d76"
     }
   }

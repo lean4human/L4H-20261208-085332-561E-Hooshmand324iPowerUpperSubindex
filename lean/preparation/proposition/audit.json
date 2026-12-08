@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero base is included, and k=1 and k=2 are included.",
+      "clause": "power-set",
+      "conclusion": "Exactly the prescribed set of powers.",
+      "definitions": "The range of integer kth powers of natural bases is exactly the set A(k) of Lemma 3.23.",
+      "dependencies": "Natural-to-integer coercion and integer exponentiation.",
+      "hypotheses": "The additive group is ℤ and the exponent is positive.",
+      "nonvacuity": "Bases zero and one give elements 0 and 1 for every allowed exponent.",
+      "quantifiers": "Every positive natural exponent, all natural bases.",
+      "scope_and_credit": "Hooshmand, Lemma 3.23 and Problem 3.24(i), p. 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A(k) is nonempty and singleton B is allowed.",
+      "clause": "direct-sum",
+      "conclusion": "Each translate is disjoint from every distinct translate in the family.",
+      "definitions": "In the additive group, unique representation of each point of A+B is exactly injectivity of sum on A × B.",
+      "dependencies": "Section 1, definition of direct product, equation (1).",
+      "hypotheses": "A and B are subsets of the same additive group.",
+      "nonvacuity": "For B={0} addition is injective on the product.",
+      "quantifiers": "All pairs in the product subtype A × B.",
+      "scope_and_credit": "Hooshmand defines directness in Section 1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A(k) is nonempty so an empty family cannot be maximal.",
+      "clause": "maximal-subfactor",
+      "conclusion": "Any direct extension equals B.",
+      "definitions": "Together with directness of B, the implication states inclusion maximality among direct right summands.",
+      "dependencies": "The original definition in Section 1 and equation (1).",
+      "hypotheses": "The frozen target requires directness of B before maximality.",
+      "nonvacuity": "The union of every nonempty chain of direct extensions is direct, giving an extension by Zorn.",
+      "quantifiers": "All supersets C of B in the same group.",
+      "scope_and_credit": "Hooshmand’s right-subfactor definition. Additive commutativity exchanges the summands and hence identifies left and right families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite cardinal values and ℵ₀ can both occur.",
+      "clause": "upper-cardinal",
+      "conclusion": "The right upper subindex is the supremum of the specified cardinalities, equal to the left upper subindex by commutativity.",
+      "definitions": "Cardinal.mk B is the cardinality of the subtype. sSup takes the supremum over precisely the original family.",
+      "dependencies": "Section 1.2, p. 4, upper subindex and Definition 1.2. Lemma 1.15 gives the packing interpretation.",
+      "hypotheses": "The ambient group ℤ is countably infinite.",
+      "nonvacuity": "Zorn gives a subfactor. All cardinalities are bounded by ℵ₀.",
+      "quantifiers": "All inclusion-maximal direct right summands B in ℤ.",
+      "scope_and_credit": "This is the upper-subindex clause of Problem 3.24(i). The lower-subindex and stability clauses have separate targets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1, k=2, and every k≥3. k=0 is excluded by the original hypothesis.",
+      "clause": "exact-calculation",
+      "conclusion": "The exact upper cardinal is specified for every exponent.",
+      "definitions": "The right-hand side of the equation gives cardinal values 1, 2, and ℵ₀.",
+      "dependencies": "Lemma 3.21 and Lemma 3.23(b) for the two base cases. The supplied Lean proof establishes the full calculation independently.",
+      "hypotheses": "All nonnegative bases, including zero, and additive ℤ.",
+      "nonvacuity": "The first two cases agree with Lemma 3.23(b). Every maximal subfactor for k≥3 is infinite by the finite-cover obstruction, and it lies in ℤ.",
+      "quantifiers": "For every k : ℕ with 1 ≤ k, the conditional branches exhaust all positive integers.",
+      "scope_and_credit": "Hooshmand poses the general calculation. His Lemma 3.23(b) already gives the values 1 and 2. The new proof establishes the remaining exponents.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f2e379c6ad91bd38b30a64ca370f85c34c8ff44f8cf9479cd1dbe1f54f6ad4ab",
+  "repository": "lean4human/L4H-20261208-085332-561E-Hooshmand324iPowerUpperSubindex",
+  "reviewer_operation": "site-review-6bKoeUAOUvxULDKn7yckwMt7KJjX1EsF4LOix8qKD1c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original author’s question on the upper subindex of A(k) is given in Problem 3.24(i) of the fixed 2026 preprint. The frozen manuscript and the bilingual publication input specify exactly the nonnegative-base kth powers in additive ℤ, all positive exponents, the inclusion-maximal direct right subfactor, and the cardinal supremum. This fully expresses the requested upper index. Lemma 3.23(b) gives the first two cases. The proposed formula gives concrete values for every remaining exponent and the supplied independent Lean compilation establishes them. The distinct lower-subindex, index-stability and iterated-difference clauses are separately numbered in the batch. Parts (ii) and (iii) vary the exponent of a fixed base. The author and references match the arXiv v1 original.",
+  "source_digest": "8f70f0f762726244d52f4dc180fac088cbae35c02e45bb9de34ebb17143f1682",
+  "target_id": "proposition"
+}
